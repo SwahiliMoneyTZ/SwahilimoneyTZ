@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swahili Money</title>
+<style>
+body{margin:0;background:#f2f6f3;font-family:Arial;color:#172d23}
+header{background:#123c2d;color:white;padding:25px;border-radius:0 0 25px 25px}
+h1{color:#d8f36a}
+.balance{font-size:32px;font-weight:bold}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:white;padding:20px;border-radius:16px;margin:15px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:#176044;color:white;border:0;padding:13px;border-radius:10px;width:100%;font-weight:bold}
+input,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ddd;border-radius:9px}
+.item{padding:12px;border-bottom:1px solid #eee}
+small{color:#b9d4c5}
+</style>
+</head>
+<body>
+<header>
+<h1>🇹🇿 SWAHILI MONEY</h1>
+<p>Karibu kwenye wallet yako</p>
+<div class="balance" id="balance">TZS 0</div>
+<small>Salio la majaribio</small>
+</header>
+<main>
+<div class="grid">
+<div class="card"><b>Mapato</b><h3 id="income">TZS 0</h3></div>
+<div class="card"><b>Matumizi</b><h3 id="expense">TZS 0</h3></div>
+</div>
+<div class="card">
+<h3>Rekodi mapato au matumizi</h3>
+<form id="form">
+<select id="type">
+<option value="income">Mapato</option>
+<option value="expense">Matumizi</option>
+</select>
+<input id="amount" type="number" min="1" placeholder="Kiasi cha TZS" required>
+<input id="note" placeholder="Maelezo" required>
+<button type="submit">Hifadhi muamala</button>
+</form>
+</div>
+<div class="card">
+<h3>Historia ya miamala</h3>
+<div id="history">Hakuna miamala bado.</div>
+</div>
+<div class="card">
+<h3>Huduma za Swahili Money</h3>
+<div class="grid">
+<button onclick="alert('Huduma ya kutuma pesa halisi bado haijaunganishwa.')">Tuma pesa</button>
+<button onclick="alert('Huduma ya kupokea pesa halisi bado haijaunganishwa.')">Pokea pesa</button>
+</div>
+</div>
+<p style="font-size:12px;color:#777">Demo tu. Hakuna fedha halisi zinazotumwa au kupokelewa.</p>
+</main>
+<script>
+let income=0,expense=0;
+const money=n=>'TZS '+n.toLocaleString('en-TZ');
+document.getElementById('form').addEventListener('submit',function(e){
+e.preventDefault();
+let amount=Number(document.getElementById('amount').value);
+let type=document.getElementById('type').value;
+let note=document.getElementById('note').value;
+if(amount<=0)return;
+if(type==='income')income+=amount;
+else expense+=amount;
+document.getElementById('balance').textContent=money(income-expense);
+document.getElementById('income').textContent=money(income);
+document.getElementById('expense').textContent=money(expense);
+let item=document.createElement('div');
+item.className='item';
+item.textContent=note+' — '+(type==='income'?'+':'-')+money(amount);
+document.getElementById('history').prepend(item);
+this.reset();
+});
+</script>
+</body>
+</html>
